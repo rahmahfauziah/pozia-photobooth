@@ -27,7 +27,7 @@ $checks = @(
     @{ Name = "14 Filter Presets present"; Passed = ($html -match "id:\s*'vintage'" -and $html -match "id:\s*'retro'" -and $html -match "id:\s*'warm'" -and $html -match "id:\s*'cool'" -and $html -match "id:\s*'soft'" -and $html -match "id:\s*'film'" -and $html -match "id:\s*'bw'" -and $html -match "id:\s*'sepia'" -and $html -match "id:\s*'dreamy'" -and $html -match "id:\s*'bright'" -and $html -match "id:\s*'moody'" -and $html -match "id:\s*'pastel'" -and $html -match "id:\s*'faded'" -and $html -match "id:\s*'original'") },
     @{ Name = "No stickers/doodle/text tabs in editor"; Passed = ($html -notmatch 'tab-stickers' -and $html -notmatch 'tab-doodle' -and $html -notmatch 'tab-text') },
     @{ Name = "Ultra HD Export PNG"; Passed = ($html -match 'downloadFinalImage') },
-    @{ Name = "Service worker cache is updated"; Passed = ([System.IO.File]::ReadAllText("sw.js") -match 'pozia-v3\.[67]\.0') },
+    @{ Name = "Service worker cache is updated"; Passed = ([System.IO.File]::ReadAllText("sw.js") -match 'pozia-v3\.[678]\.0') },
     @{ Name = "Grid 2x2 square canvas 1:1"; Passed = ($html -match "activeLayout === '2x2'\) \{\s*width = isHighRes \? 1400 : 560;\s*height = width;") },
     @{ Name = "Polaroid classic chin branding"; Passed = ($html -match "POLAROID CLASSIC") },
     @{ Name = "Stage transition animation present"; Passed = ($html -match "stage-transition") },
@@ -54,7 +54,14 @@ $checks = @(
     @{ Name = "UPLOAD: PhotoAdjuster interactive modal present"; Passed = ($html -match 'id="photo-adjust-modal"' -and $html -match 'PhotoAdjuster\s*=') },
     @{ Name = "UPLOAD: ReviewStudio per-slot rotate, adjust, replace, remove"; Passed = ($html -match 'ReviewStudio\.rotatePhoto' -and $html -match 'ReviewStudio\.replacePhoto' -and $html -match 'ReviewStudio\.removePhoto') },
     @{ Name = "UPLOAD: Partial slot filling & dashed unfilled placeholder"; Passed = ($html -match 'Slot \$\{idx \+ 1\} Kosong' -and $html -match '\+ Upload Foto') },
-    @{ Name = "UPLOAD: Canvas rendering applies photoTransforms (scale, pan, rotate)"; Passed = ($html -match 'State\.photoTransforms\[idx\]' -and $html -match 'transform\.rotate' -and $html -match 'transform\.scale') }
+    @{ Name = "UPLOAD: Canvas rendering applies photoTransforms (scale, pan, rotate)"; Passed = ($html -match 'State\.photoTransforms\[idx\]' -and $html -match 'transform\.rotate' -and $html -match 'transform\.scale') },
+    @{ Name = "REVIEW CROP FIX: Photos displayed with object-contain (100% original area visible, no crop)"; Passed = ($html -match 'class="max-w-full max-h-full object-contain pointer-events-none transition-transform duration-100"') },
+    @{ Name = "FRAME DRAG & MOVE: Direct canvas drag events in EditorStudio"; Passed = ($html -match 'onPointerDown' -and $html -match 'onPointerMove' -and $html -match 'onPointerUp' -and $html -match 'cursor-grabbing') },
+    @{ Name = "FRAME DRAG & MOVE: Strict slot boundary containment via ctx.clip()"; Passed = ($html -match 'ctx\.roundRect\(rect\.x,\s*rect\.y,\s*rect\.w,\s*rect\.h,\s*width\s*\*\s*0\.02\);\s*ctx\.clip\(\);' -and $html -match 'ctx\.rect\(-slot\.w\s*/\s*2,\s*-slot\.h\s*/\s*2,\s*slot\.w,\s*slot\.h\);\s*ctx\.clip\(\);') },
+    @{ Name = "FRAME ZOOM: Slot adjust bar with pills, zoom slider, step buttons, reset"; Passed = ($html -match 'id="editor-slot-adjust-bar"' -and $html -match 'id="editor-slot-pills"' -and $html -match 'id="editor-zoom-slider"' -and $html -match 'EditorStudio\.stepZoom' -and $html -match 'EditorStudio\.resetCurrentSlot') },
+    @{ Name = "FRAME ZOOM & PAN: Per-slot isolated transform state"; Passed = ($html -match 'activeSlot:\s*0' -and $html -match 'selectSlot\s*\(' -and $html -match 'renderSlotAdjustBar\s*\(' -and $html -match 'setZoom\s*\(') },
+    @{ Name = "FRAME POSITION: Transforms preserved across frame change and history"; Passed = ($html -match 'photoTransforms:\s*JSON\.parse\(JSON\.stringify\(State\.photoTransforms\)\)' -and $html -match 'State\.photoTransforms\s*=\s*JSON\.parse\(JSON\.stringify\(item\.photoTransforms\)\)') },
+    @{ Name = "FRAME EXPORT: High-res render respects panX, panY and scale"; Passed = ($html -match 'const panScale\s*=\s*rect\.w\s*/\s*180;\s*const panX\s*=\s*\(transform\.panX\s*\|\|\s*0\)\s*\*\s*panScale;' -and $html -match 'const scale\s*=\s*baseScale\s*\*\s*\(transform\.scale\s*\|\|\s*1\.0\);') }
 )
 
 $allPassed = $true
